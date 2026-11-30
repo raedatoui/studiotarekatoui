@@ -26,7 +26,8 @@ function duration(milliseconds: number) {
 function resultLabel(build: BuildSummary) {
     if (build.active) return 'In progress';
     if (build.status === 'SUCCESS') return 'Published';
-    return build.failure ? `Failed: ${build.failure}` : 'Failed';
+    const stage = build.failedStep && stepLabels[build.failedStep];
+    return stage ? `Failed while ${stage.charAt(0).toLowerCase()}${stage.slice(1)}` : 'Failed';
 }
 
 function LastPublished({ build }: { build: BuildSummary }) {
@@ -298,7 +299,17 @@ export function PublishPanel() {
                                             <PublicationDate value={build.createdAt} />
                                         </td>
                                         <td>{build.requestedBy || 'Command line'}</td>
-                                        <td>{resultLabel(build)}</td>
+                                        <td>
+                                            {resultLabel(build)}
+                                            {!build.active && build.status !== 'SUCCESS' && build.logUrl && (
+                                                <>
+                                                    {' '}
+                                                    <a href={build.logUrl} target="_blank" rel="noreferrer">
+                                                        View build log
+                                                    </a>
+                                                </>
+                                            )}
+                                        </td>
                                     </tr>
                                 ))}
                             </tbody>

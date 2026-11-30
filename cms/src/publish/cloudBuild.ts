@@ -19,7 +19,10 @@ export type BuildSummary = {
     requestedBy?: string;
     snapshot?: string;
     commit?: string;
-    failure?: string;
+    /** The build step that failed. */
+    failedStep?: string;
+    /** The build's log in the Google Cloud console, for people with access to the project. */
+    logUrl?: string;
 };
 
 type CloudBuild = {
@@ -28,7 +31,7 @@ type CloudBuild = {
     createTime?: string;
     finishTime?: string;
     steps?: { id?: string; status?: string }[];
-    failureInfo?: { detail?: string };
+    logUrl?: string;
     substitutions?: Record<string, string>;
 };
 
@@ -62,7 +65,8 @@ function summarize(build: CloudBuild, target: Target): BuildSummary {
         requestedBy: substitutions._REQUESTED_BY,
         snapshot: substitutions._SNAPSHOT,
         commit: substitutions.COMMIT_SHA,
-        failure: build.failureInfo?.detail,
+        failedStep: build.steps?.find((step) => step.status === 'FAILURE')?.id,
+        logUrl: build.logUrl,
     };
 }
 
