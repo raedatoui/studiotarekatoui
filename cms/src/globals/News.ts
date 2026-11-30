@@ -58,18 +58,18 @@ export const News: GlobalConfig = {
             label: 'Section order',
             type: 'array',
             required: true,
-            minRows: NEWS_SECTIONS.length,
             maxRows: NEWS_SECTIONS.length,
             labels: { singular: 'Section', plural: 'Sections' },
             defaultValue: NEWS_SECTIONS.map((section) => ({ section })),
             admin: {
                 description:
-                    'Drag to reorder the four news sections and the editors below. Include each section once. Publish and export to update the website.',
+                    'Drag to reorder the news sections and the editors below. Remove a section to hide it from the website: '
+                    + 'its heading and items stay saved and reappear when the section is added back. Publish and export to update the website.',
                 components: { RowLabel: '/components/NewsSectionRowLabel#NewsSectionRowLabel' },
             },
             validate: (value: unknown) =>
                 newsSectionOrderSchema.safeParse(Array.isArray(value) ? value.map((row) => ({ section: row?.section })) : value).success ||
-                'Include each news section exactly once.',
+                'Include at least one news section, and each section only once.',
             fields: [
                 {
                     name: 'section',

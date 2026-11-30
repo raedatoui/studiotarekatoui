@@ -116,8 +116,8 @@ export const exhibitionSchema = z.strictObject({
 });
 export const newsSectionOrderSchema = z
     .array(z.strictObject({ section: z.enum(NEWS_SECTIONS) }))
-    .length(NEWS_SECTIONS.length)
-    .refine((rows) => new Set(rows.map((row) => row.section)).size === NEWS_SECTIONS.length, 'Include each news section exactly once');
+    .min(1)
+    .refine((rows) => new Set(rows.map((row) => row.section)).size === rows.length, 'Include each news section at most once');
 export const newsSchema = z.strictObject({
     sectionOrder: newsSectionOrderSchema.default(NEWS_SECTIONS.map((section) => ({ section }))),
     soloHeading: text,

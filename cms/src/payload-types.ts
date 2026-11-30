@@ -482,7 +482,7 @@ export interface News {
   id: string;
   publishedBy?: string | null;
   /**
-   * Drag to reorder the four news sections and the editors below. Include each section once. Publish and export to update the website.
+   * Drag to reorder the news sections and the editors below. Remove a section to hide it from the website: its heading and items stay saved and reappear when the section is added back. Publish and export to update the website.
    */
   sectionOrder: {
     section: 'solo' | 'group' | 'installations' | 'performances';

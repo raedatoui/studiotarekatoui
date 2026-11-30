@@ -16,10 +16,13 @@ export function NewsSectionsField({
     const sectionOrder = useFormFields(([fields]) =>
         NEWS_SECTIONS.map((_, index) => fields[`sectionOrder.${index}.section`]?.value).join(',')
     );
-    const order = [...sectionOrder.split(','), ...NEWS_SECTIONS];
+    const listed = sectionOrder.split(',').filter(Boolean);
+    const order = listed.length ? listed : [...NEWS_SECTIONS];
     // Keep each section's original field paths and mounted state when its display position changes.
+    // A section removed from the order is hidden here; its saved fields stay in the form.
     const sections = field.fields
         .map((sectionField, index) => ({ field: sectionField as GroupFieldClient, index, section: NEWS_SECTIONS[index] }))
+        .filter(({ section }) => order.includes(section))
         .sort((a, b) => order.indexOf(a.section) - order.indexOf(b.section));
 
     return (
